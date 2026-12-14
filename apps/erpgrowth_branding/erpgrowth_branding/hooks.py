@@ -38,11 +38,14 @@ use_json_request_body = True
 # ------------------
 
 # include js, css files in header of desk.html
-# app_include_css = "/assets/erpgrowth_branding/css/erpgrowth_branding.css"
-# app_include_js = "/assets/erpgrowth_branding/js/erpgrowth_branding.js"
+# Growth Share brand layer: CSS variables only (see public/css/erpgrowth_brand.css)
+app_include_css = "/assets/erpgrowth_branding/css/erpgrowth_brand.css"
+# Applies the site's ERPGrowth Theme Settings and the brand chart palette
+app_include_js = "/assets/erpgrowth_branding/js/erpgrowth_theme.js"
 
 # include js, css files in header of web template
-# web_include_css = "/assets/erpgrowth_branding/css/erpgrowth_branding.css"
+# Login page and website get the default brand colors
+web_include_css = "/assets/erpgrowth_branding/css/erpgrowth_brand.css"
 # web_include_js = "/assets/erpgrowth_branding/js/erpgrowth_branding.js"
 
 # include custom scss in every website theme (without file extension ".scss")
@@ -100,12 +103,12 @@ use_json_request_body = True
 # ------------
 
 # before_install = "erpgrowth_branding.install.before_install"
-# after_install = "erpgrowth_branding.install.after_install"
+after_install = "erpgrowth_branding.install.after_install"
 
 # Uninstallation
 # ------------
 
-# before_uninstall = "erpgrowth_branding.uninstall.before_uninstall"
+before_uninstall = "erpgrowth_branding.install.before_uninstall"
 # after_uninstall = "erpgrowth_branding.uninstall.after_uninstall"
 
 # Integration Setup
@@ -134,6 +137,13 @@ use_json_request_body = True
 # The list of apps being built is passed as an argument
 
 # after_app_build = "erpgrowth_branding.build.after_app_build"
+
+# Boot
+# ------------------
+# Sends the site's theme (ERPGrowth Theme Settings) to the desk at load
+extend_bootinfo = [
+	"erpgrowth_branding.erpgrowthbranding.doctype.erpgrowth_theme_settings.erpgrowth_theme_settings.extend_bootinfo"
+]
 
 # Desk Notifications
 # ------------------
