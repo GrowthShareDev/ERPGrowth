@@ -7,6 +7,12 @@
  "field_order": [
   "theme_section",
   "theme_preset",
+  "brand_section",
+  "brand_name",
+  "app_logo",
+  "brand_column",
+  "favicon",
+  "splash_image",
   "colors_section",
   "primary_color",
   "accent_color",
@@ -49,6 +55,41 @@
    "label": "Theme Preset",
    "options": "Growth Share Red\nGrowth Share Green\nCustom",
    "reqd": 1
+  },
+  {
+   "description": "Shown on the login page, the desk, the loading screen and the browser tab. Leave a field empty to keep the standard one.",
+   "fieldname": "brand_section",
+   "fieldtype": "Section Break",
+   "label": "Name and Logo"
+  },
+  {
+   "default": "ERP Growth",
+   "description": "Name in the browser tab and on the login page",
+   "fieldname": "brand_name",
+   "fieldtype": "Data",
+   "label": "Brand Name"
+  },
+  {
+   "description": "Square PNG or SVG, at least 128 x 128 px. Also used for the app icons in the desk.",
+   "fieldname": "app_logo",
+   "fieldtype": "Attach Image",
+   "label": "Logo"
+  },
+  {
+   "fieldname": "brand_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "PNG, SVG or ICO, square, at least 32 x 32 px. Uses the logo when empty.",
+   "fieldname": "favicon",
+   "fieldtype": "Attach",
+   "label": "Favicon"
+  },
+  {
+   "description": "Shown while the desk loads. Uses the logo when empty.",
+   "fieldname": "splash_image",
+   "fieldtype": "Attach Image",
+   "label": "Loading Screen Image"
   },
   {
    "fieldname": "colors_section",
@@ -212,7 +253,8 @@
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-14 17:00:00.000000",
+ "make_attachments_public": 1,
+ "modified": "2026-12-14 17:30:00.000000",
  "modified_by": "Administrator",
  "module": "ERPGrowthBranding",
  "name": "ERPGrowth Theme Settings",

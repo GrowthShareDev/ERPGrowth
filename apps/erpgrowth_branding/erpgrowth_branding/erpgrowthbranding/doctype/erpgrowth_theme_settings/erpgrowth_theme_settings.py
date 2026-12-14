@@ -5,6 +5,7 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 
+from erpgrowth_branding import brand_identity
 from erpgrowth_branding.theme import (
 	COLOR_FIELDS,
 	CUSTOM,
@@ -26,7 +27,9 @@ class ERPGrowthThemeSettings(Document):
 		from frappe.types import DF
 
 		accent_color: DF.Color | None
+		app_logo: DF.AttachImage | None
 		brand_focus_ring: DF.Check
+		brand_name: DF.Data | None
 		card_corner_style: DF.Literal["Sharp", "Default", "Rounded"]
 		chart_color_1: DF.Color | None
 		chart_color_2: DF.Color | None
@@ -36,9 +39,11 @@ class ERPGrowthThemeSettings(Document):
 		chart_color_6: DF.Color | None
 		dark_primary_color: DF.Color | None
 		dark_sidebar_color: DF.Color | None
+		favicon: DF.Attach | None
 		number_card_accent: DF.Check
 		primary_color: DF.Color | None
 		sidebar_color: DF.Color | None
+		splash_image: DF.AttachImage | None
 		theme_preset: DF.Literal["Growth Share Red", "Growth Share Green", "Custom"]
 		tint_sidebar: DF.Check
 	# end: auto-generated types
@@ -61,6 +66,10 @@ class ERPGrowthThemeSettings(Document):
 			{field: value for field, value in resolve(self.as_dict()).items() if field in COLOR_FIELDS}
 		)
 		self.check_contrast()
+		brand_identity.make_files_public(self)
+
+	def on_update(self):
+		brand_identity.sync_to_website_settings(self, self.get_doc_before_save())
 
 	def check_custom_colors(self):
 		for field in COLOR_FIELDS:
@@ -96,3 +105,4 @@ def extend_bootinfo(bootinfo):
 		# Not installed yet, or mid migration: the static default theme still applies.
 		return
 	bootinfo.erpgrowth_theme = {"css": build_css(settings.as_dict())}
+	brand_identity.apply_to_boot(bootinfo, settings)

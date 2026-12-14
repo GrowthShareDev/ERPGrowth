@@ -27,6 +27,13 @@ second preset, and **Custom** lets a tenant pick any colors.
 
 Open **ERPGrowth Theme Settings** in the desk (System Manager role). Options:
 
+- Name and logo: brand name, logo, favicon and loading screen image, all
+  uploaded from the form and changeable any time. Favicon and loading screen
+  use the logo when left empty. Uploads are made public automatically, because
+  the login page shows the logo before anyone signs in. They are written to
+  Website Settings, which Frappe uses for the login page, desk, loading screen
+  and browser tab, and the logo also replaces the Frappe and ERPNext app icons
+  in the desk. Clearing a field clears it there too.
 - Theme preset: Growth Share Red, Growth Share Green or Custom
 - Light mode colors: primary, accent, sidebar and navbar
 - Dark mode colors: primary, sidebar and navbar
@@ -87,9 +94,13 @@ cd apps/erpgrowth_branding && python -m unittest erpgrowth_branding.tests.test_t
 Pure Python, no bench needed. One test keeps the stylesheet defaults in sync
 with the Python presets.
 
+### Uninstall
+
+`before_uninstall` takes back only the name and images this app wrote to Website
+Settings, so a value someone set there by hand stays.
+
 ### Not done yet
 
-- Logo, favicon and login page artwork (needs the logo files)
 - Print formats and letter heads for invoices
 - Tenant colors on the login page (it uses the default brand colors)
 

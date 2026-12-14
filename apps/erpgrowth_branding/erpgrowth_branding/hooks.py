@@ -103,12 +103,12 @@ web_include_css = "/assets/erpgrowth_branding/css/erpgrowth_brand.css"
 # ------------
 
 # before_install = "erpgrowth_branding.install.before_install"
-# after_install = "erpgrowth_branding.install.after_install"
+after_install = "erpgrowth_branding.install.after_install"
 
 # Uninstallation
 # ------------
 
-# before_uninstall = "erpgrowth_branding.uninstall.before_uninstall"
+before_uninstall = "erpgrowth_branding.install.before_uninstall"
 # after_uninstall = "erpgrowth_branding.uninstall.after_uninstall"
 
 # Integration Setup
