@@ -1,7 +1,10 @@
 # ERPGrowth apps
 
 Our own Frappe apps for the ERPGrowth D2C eCommerce ERP. They target
-**Frappe and ERPNext v16** (latest stable).
+**Frappe and ERPNext v17 develop**, the same line your server runs
+(Frappe `064a1bb`, ERPNext `0a03b4a` on 2026-12-14). Develop is unreleased and can
+change under us, so pin the commits you test against and move to the first tagged
+v17 release when it ships.
 
 The rest of this repository is a fork of `frappe/erpnext` and is kept only as
 reference. Never edit it: all our work goes in this `apps/` folder, so
@@ -19,7 +22,8 @@ Frappe app names must be lowercase Python identifiers, so folders use
 
 ## Install on a bench (dev or staging only)
 
-Needs a v16 bench with `frappe` and `erpnext` already installed.
+Needs a v17 develop bench with `frappe` and `erpnext` already installed. Use a
+staging or test site, never a site with real customer data you cannot lose.
 
 ```bash
 # from the root of this repo

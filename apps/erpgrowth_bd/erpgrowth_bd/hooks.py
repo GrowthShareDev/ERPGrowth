@@ -5,6 +5,9 @@ app_description = "Bangladesh layer for ERPGrowth: VAT and Mushak, BD couriers a
 app_email = ""  # TODO: fill in a team contact address
 app_license = "gpl-3.0"
 
+# Send non-GET requests for this app's endpoints as native `application/json` bodies
+use_json_request_body = True
+
 # Apps
 # ------------------
 
@@ -268,7 +271,10 @@ required_apps = ["erpnext", "erpgrowth"]
 # on_social_login = "erpgrowth_bd.auth.on_social_login"
 
 # Automatically update python controller files with type annotations for this app.
-# export_python_type_annotations = True
+export_python_type_annotations = True
+
+# Require all whitelisted methods to have type annotations
+require_type_annotated_api_methods = True
 
 # default_log_clearing_doctypes = {
 # 	"Logging DocType Name": 30  # days to retain logs
