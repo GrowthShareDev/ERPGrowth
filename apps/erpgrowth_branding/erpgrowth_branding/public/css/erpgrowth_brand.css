@@ -1,0 +1,148 @@
+/*
+ * ERPGrowth brand layer (Growth Share).
+ *
+ * Cosmetic only and removable: uninstalling erpgrowth_branding restores the stock look.
+ * Rules (docs: apps/erpgrowth_branding/README.md and BRANDING.md):
+ *   1. Brand values live in --gs-* tokens, one block per theme mode.
+ *   2. Frappe variables are mapped onto those tokens. Nothing else is restyled.
+ *   3. Tenants change the tokens from ERPGrowth Theme Settings. Their values are
+ *      injected after this file, so they win by load order.
+ * Checked against Frappe v17 develop (Espresso tokens) on 2026-12-14. After every
+ * Frappe update, re-check each variable in section 2 still exists.
+ */
+
+/* 1. Default tokens: "Growth Share Red" preset. Keep in sync with theme/__init__.py
+ * (a unit test compares them). */
+:root,
+[data-theme="light"] {
+	--gs-primary: #C8102E;
+	--gs-primary-hover: #B00E28;
+	--gs-primary-active: #980C23;
+	--gs-on-primary: #FFFFFF;
+	--gs-primary-ink: #C8102E;
+	--gs-focus: rgba(200, 16, 46, 0.35);
+	--gs-accent: #076C44;
+	--gs-sidebar-bg: #FEF5F4;
+	--gs-card-accent: #076C44;
+	--gs-chart-1: #C8102E;
+	--gs-chart-2: #076C44;
+	--gs-chart-3: #CCFF00;
+	--gs-chart-4: #F40A0B;
+	--gs-chart-5: #003E29;
+	--gs-chart-6: #0BF40A;
+	--gs-chart-seq-1: #C8102E;
+	--gs-chart-seq-2: #D0344D;
+	--gs-chart-seq-3: #D8586D;
+	--gs-chart-seq-4: #DF7486;
+	--gs-chart-seq-5: #E693A1;
+	--gs-chart-seq-6: #EDB3BC;
+	--gs-chart-seq-7: #F4CFD5;
+	--gs-chart-seq-8: #F8E2E6;
+	--gs-chart-seq-9: #FCF1F2;
+}
+[data-theme="dark"] {
+	--gs-primary: #C8102E;
+	--gs-primary-hover: #B00E28;
+	--gs-primary-active: #980C23;
+	--gs-on-primary: #FFFFFF;
+	--gs-primary-ink: #D8586D;
+	--gs-focus: rgba(200, 16, 46, 0.35);
+	--gs-accent: #076C44;
+	--gs-sidebar-bg: #1A0402;
+	--gs-card-accent: #076C44;
+	--gs-chart-1: #C8102E;
+	--gs-chart-2: #076C44;
+	--gs-chart-3: #CCFF00;
+	--gs-chart-4: #F40A0B;
+	--gs-chart-5: #003E29;
+	--gs-chart-6: #0BF40A;
+	--gs-chart-seq-1: #C8102E;
+	--gs-chart-seq-2: #D0344D;
+	--gs-chart-seq-3: #D8586D;
+	--gs-chart-seq-4: #DF7486;
+	--gs-chart-seq-5: #E693A1;
+	--gs-chart-seq-6: #EDB3BC;
+	--gs-chart-seq-7: #F4CFD5;
+	--gs-chart-seq-8: #F8E2E6;
+	--gs-chart-seq-9: #FCF1F2;
+}
+/* Neutral fallbacks: Frappe's own values, used when a tenant turns a brand option off. */
+:root,
+[data-theme="light"] {
+	--gs-focus-neutral: #c9c9c9e5;
+	--gs-card-radius: var(--radius-lg);
+}
+[data-theme="dark"] {
+	--gs-focus-neutral: #464646cc;
+}
+
+/* 2. Frappe variables driven by the brand tokens. Declared on the theme roots so
+ * each mode resolves its own --gs-* values. */
+:root,
+[data-theme="light"],
+[data-theme="dark"] {
+	/* Frappe draws --primary as a fill (checkbox, radio) and as text (grid tabs,
+	 * search, list sidebar), so it gets the readable shade. */
+	--primary: var(--gs-primary-ink);
+	--brand-color: var(--gs-primary);
+	--progress-bar-bg: var(--gs-primary);
+
+	/* Shell: sidebar, dock rail and navbar share one surface */
+	--desk-sidebar-bg: var(--gs-sidebar-bg);
+	--navbar-bg: var(--gs-sidebar-bg);
+	--dock-ink-active: var(--gs-primary-ink);
+
+	/* Focus rings on inputs and controls */
+	--focus-default: 0px 0px 0px 2px var(--gs-focus);
+	--focus-outline-default: 2px solid var(--gs-focus);
+}
+
+/* Primary actions. In Espresso a solid gray button is the primary action, and
+ * Bootstrap's .btn-primary extends it. Only the button's own color variables are
+ * set; red (danger) buttons keep their color. */
+.btn.btn-primary,
+.es-button[data-variant="solid"]:not([data-theme="red"]) {
+	--bt-solid-bg: var(--gs-primary);
+	--bt-solid-bg-hover: var(--gs-primary-hover);
+	--bt-solid-bg-active: var(--gs-primary-active);
+	--bt-solid-fg: var(--gs-on-primary);
+	--bt-focus: 2px solid var(--gs-focus);
+}
+
+/* Dashboard and report charts. Frappe draws them as frappe-ui charts inside a
+ * shadow root ("island") whose :host sets the palette. frappe-ui documents
+ * redefining these variables to rebrand charts, and a rule on the host element
+ * from the page wins over :host. Slots 7 to 10 keep Frappe's own colors. The
+ * page root is set too, because a chart can resolve its colors from the root
+ * before its island is attached. If
+ * Frappe renames .frappe-island, charts simply return to Frappe's palette. */
+:root,
+[data-theme="light"],
+[data-theme="dark"],
+.frappe-island {
+	--chart-categorical-1: var(--gs-chart-1);
+	--chart-categorical-2: var(--gs-chart-2);
+	--chart-categorical-3: var(--gs-chart-3);
+	--chart-categorical-4: var(--gs-chart-4);
+	--chart-categorical-5: var(--gs-chart-5);
+	--chart-categorical-6: var(--gs-chart-6);
+	/* one-color charts and heatmaps: a ramp built from chart color 1 */
+	--chart-sequential-1: var(--gs-chart-seq-1);
+	--chart-sequential-2: var(--gs-chart-seq-2);
+	--chart-sequential-3: var(--gs-chart-seq-3);
+	--chart-sequential-4: var(--gs-chart-seq-4);
+	--chart-sequential-5: var(--gs-chart-seq-5);
+	--chart-sequential-6: var(--gs-chart-seq-6);
+	--chart-sequential-7: var(--gs-chart-seq-7);
+	--chart-sequential-8: var(--gs-chart-seq-8);
+	--chart-sequential-9: var(--gs-chart-seq-9);
+}
+
+/* 3. Dashboards: card corners and the number card accent line. The accent is an
+ * inset shadow so card sizes and layout never change. */
+.widget {
+	border-radius: var(--gs-card-radius);
+}
+.widget.number-widget-box {
+	box-shadow: inset 0 3px 0 var(--gs-card-accent);
+}

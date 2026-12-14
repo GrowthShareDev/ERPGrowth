@@ -1,0 +1,279 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 17:00:00.000000",
+ "description": "Colors and dashboard look of the desk for this site. Cosmetic only.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "theme_section",
+  "theme_preset",
+  "brand_section",
+  "brand_name",
+  "app_logo",
+  "brand_column",
+  "favicon",
+  "splash_image",
+  "colors_section",
+  "primary_color",
+  "accent_color",
+  "colors_column",
+  "sidebar_color",
+  "dark_section",
+  "dark_primary_color",
+  "dark_column",
+  "dark_sidebar_color",
+  "desk_section",
+  "tint_sidebar",
+  "desk_column",
+  "brand_focus_ring",
+  "dashboard_section",
+  "card_corner_style",
+  "number_card_accent",
+  "chart_colors_section",
+  "chart_color_1",
+  "chart_color_2",
+  "chart_color_3",
+  "chart_column",
+  "chart_color_4",
+  "chart_color_5",
+  "chart_color_6",
+  "contrast_section",
+  "contrast_html"
+ ],
+ "fields": [
+  {
+   "fieldname": "theme_section",
+   "fieldtype": "Section Break",
+   "label": "Theme"
+  },
+  {
+   "default": "Growth Share Red",
+   "description": "Pick a Growth Share preset, or Custom to choose your own colors. Changes apply to everyone on this site after saving.",
+   "fieldname": "theme_preset",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Theme Preset",
+   "options": "Growth Share Red\nGrowth Share Green\nCustom",
+   "reqd": 1
+  },
+  {
+   "description": "Shown on the login page, the desk, the loading screen and the browser tab. Leave a field empty to keep the standard one.",
+   "fieldname": "brand_section",
+   "fieldtype": "Section Break",
+   "label": "Name and Logo"
+  },
+  {
+   "default": "ERP Growth",
+   "description": "Name in the browser tab and on the login page",
+   "fieldname": "brand_name",
+   "fieldtype": "Data",
+   "label": "Brand Name"
+  },
+  {
+   "description": "Square PNG or SVG, at least 128 x 128 px. Also used for the app icons in the desk.",
+   "fieldname": "app_logo",
+   "fieldtype": "Attach Image",
+   "label": "Logo"
+  },
+  {
+   "fieldname": "brand_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "PNG, SVG or ICO, square, at least 32 x 32 px. Uses the logo when empty.",
+   "fieldname": "favicon",
+   "fieldtype": "Attach",
+   "label": "Favicon"
+  },
+  {
+   "description": "Shown while the desk loads. Uses the logo when empty.",
+   "fieldname": "splash_image",
+   "fieldtype": "Attach Image",
+   "label": "Loading Screen Image"
+  },
+  {
+   "fieldname": "colors_section",
+   "fieldtype": "Section Break",
+   "label": "Light Mode Colors"
+  },
+  {
+   "default": "#C8102E",
+   "description": "Primary buttons, checkboxes and active items",
+   "fieldname": "primary_color",
+   "fieldtype": "Color",
+   "label": "Primary Color",
+   "read_only_depends_on": "eval:doc.theme_preset!=='Custom'"
+  },
+  {
+   "default": "#076C44",
+   "description": "Accent line on dashboard number cards",
+   "fieldname": "accent_color",
+   "fieldtype": "Color",
+   "label": "Accent Color",
+   "read_only_depends_on": "eval:doc.theme_preset!=='Custom'"
+  },
+  {
+   "fieldname": "colors_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "#FEF5F4",
+   "description": "A light tint keeps text readable",
+   "fieldname": "sidebar_color",
+   "fieldtype": "Color",
+   "label": "Sidebar and Navbar Color",
+   "read_only_depends_on": "eval:doc.theme_preset!=='Custom'"
+  },
+  {
+   "fieldname": "dark_section",
+   "fieldtype": "Section Break",
+   "label": "Dark Mode Colors"
+  },
+  {
+   "default": "#C8102E",
+   "fieldname": "dark_primary_color",
+   "fieldtype": "Color",
+   "label": "Primary Color (Dark Mode)",
+   "read_only_depends_on": "eval:doc.theme_preset!=='Custom'"
+  },
+  {
+   "fieldname": "dark_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "#1A0402",
+   "description": "A very dark shade keeps text readable",
+   "fieldname": "dark_sidebar_color",
+   "fieldtype": "Color",
+   "label": "Sidebar and Navbar Color (Dark Mode)",
+   "read_only_depends_on": "eval:doc.theme_preset!=='Custom'"
+  },
+  {
+   "fieldname": "desk_section",
+   "fieldtype": "Section Break",
+   "label": "Desk"
+  },
+  {
+   "default": "1",
+   "fieldname": "tint_sidebar",
+   "fieldtype": "Check",
+   "label": "Tint Sidebar and Navbar"
+  },
+  {
+   "fieldname": "desk_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "brand_focus_ring",
+   "fieldtype": "Check",
+   "label": "Brand Colored Focus Rings"
+  },
+  {
+   "fieldname": "dashboard_section",
+   "fieldtype": "Section Break",
+   "label": "Dashboards"
+  },
+  {
+   "default": "Default",
+   "fieldname": "card_corner_style",
+   "fieldtype": "Select",
+   "label": "Card Corners",
+   "options": "Sharp\nDefault\nRounded"
+  },
+  {
+   "default": "1",
+   "fieldname": "number_card_accent",
+   "fieldtype": "Check",
+   "label": "Accent Line on Number Cards"
+  },
+  {
+   "description": "Used in order for chart series that have no color of their own.",
+   "fieldname": "chart_colors_section",
+   "fieldtype": "Section Break",
+   "label": "Chart Colors"
+  },
+  {
+   "default": "#C8102E",
+   "fieldname": "chart_color_1",
+   "fieldtype": "Color",
+   "label": "Chart Color 1",
+   "read_only_depends_on": "eval:doc.theme_preset!=='Custom'"
+  },
+  {
+   "default": "#076C44",
+   "fieldname": "chart_color_2",
+   "fieldtype": "Color",
+   "label": "Chart Color 2",
+   "read_only_depends_on": "eval:doc.theme_preset!=='Custom'"
+  },
+  {
+   "default": "#CCFF00",
+   "fieldname": "chart_color_3",
+   "fieldtype": "Color",
+   "label": "Chart Color 3",
+   "read_only_depends_on": "eval:doc.theme_preset!=='Custom'"
+  },
+  {
+   "fieldname": "chart_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "#F40A0B",
+   "fieldname": "chart_color_4",
+   "fieldtype": "Color",
+   "label": "Chart Color 4",
+   "read_only_depends_on": "eval:doc.theme_preset!=='Custom'"
+  },
+  {
+   "default": "#003E29",
+   "fieldname": "chart_color_5",
+   "fieldtype": "Color",
+   "label": "Chart Color 5",
+   "read_only_depends_on": "eval:doc.theme_preset!=='Custom'"
+  },
+  {
+   "default": "#0BF40A",
+   "fieldname": "chart_color_6",
+   "fieldtype": "Color",
+   "label": "Chart Color 6",
+   "read_only_depends_on": "eval:doc.theme_preset!=='Custom'"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "contrast_section",
+   "fieldtype": "Section Break",
+   "label": "Readability Check"
+  },
+  {
+   "fieldname": "contrast_html",
+   "fieldtype": "HTML",
+   "label": "Readability Check"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "make_attachments_public": 1,
+ "modified": "2026-12-14 17:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "ERPGrowthBranding",
+ "name": "ERPGrowth Theme Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
